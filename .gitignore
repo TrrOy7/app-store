@@ -1,0 +1,10 @@
+# ملفات الشهادة والأسرار — لا ترفعها أبداً
+/signer/cert/
+/signer/cert/**
+
+# ملفات مؤقتة وتشغيلية
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db

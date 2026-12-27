@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2e1065" />
+  <title>لوحة التحكم | متجر التطبيقات</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%236d28d9'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 22h28l-3 22H21l-3-22zM24 22v-4a8 8 0 0 1 16 0v4M26 33h12' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/fonts/cairo-fonts.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="admin-header">
+    <div class="admin-container admin-header-inner">
+      <div class="admin-brand">
+        <span class="admin-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </span>
+        <div class="admin-brand-text">
+          <strong>لوحة تحكم المتجر</strong>
+          <small>تحكم كامل في المنتجات والأسعار والإعدادات</small>
+        </div>
+      </div>
+
+      <div class="admin-actions">
+        <span class="save-state" id="saveState" aria-live="polite"></span>
+        <button class="btn btn-ghost" id="importBtn" type="button" title="استيراد ملف store-data.js أو JSON">استيراد</button>
+        <input type="file" id="importInput" accept=".js,.json,application/json,text/javascript" hidden />
+        <a class="btn btn-ghost" href="index.html" target="_blank" rel="noopener">فتح المتجر</a>
+        <button class="btn btn-outline" id="previewBtn" type="button" title="تجربة التعديلات في المتجر قبل نشرها">معاينة التغييرات</button>
+        <button class="btn btn-success" id="downloadBtn" type="button">تنزيل store-data.js</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-container admin-main">
+    <!-- Draft notice -->
+    <div class="notice" id="draftNotice" hidden>
+      <span>أنت تعمل الآن على <strong>مسودة محفوظة محلياً</strong> من تعديلات سابقة.</span>
+      <button class="link-btn" id="restoreFileBtn" type="button">تجاهل المسودة وتحميل بيانات الملف</button>
+    </div>
+
+    <!-- How it works -->
+    <details class="help-box">
+      <summary>كيف أعدّل المتجر؟ (3 خطوات)</summary>
+      <ol>
+        <li>عدّل المنتجات أو الأسعار أو الإعدادات من التبويبات بالأسفل — تُحفظ تعديلاتك تلقائياً كمسودة في متصفحك.</li>
+        <li>اضغط <strong>«معاينة التغييرات»</strong> لتجربة المتجر بالتعديلات الجديدة دون نشرها.</li>
+        <li>عند الرضا اضغط <strong>«تنزيل store-data.js»</strong>، ثم ضع الملف الذي نزّلته داخل مجلد المتجر بجانب <code>index.html</code> واستبدل الملف القديم، وحدّث صفحة المتجر.</li>
+      </ol>
+      <p class="help-tip">💡 يمكنك <strong>إخفاء أي منتج أو تصنيف</strong> مؤقتاً بأزرار «👁️ / 🙈» دون حذفه؛ لا يظهر المخفي للزوار ولا يمكن شراؤه، ويمكن إظهاره في أي وقت. إخفاء التصنيف يُخفي معه جميع منتجاته في المتجر.</p>
+    </details>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="stat-icon" aria-hidden="true">📦</span>
+        <div><strong id="statProducts">0</strong><span>منتج</span></div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon" aria-hidden="true">🗂️</span>
+        <div><strong id="statCategories">0</strong><span>تصنيف</span></div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon" aria-hidden="true">🎟️</span>
+        <div><strong id="statCoupon">—</strong><span>كود الخصم (<span id="statRate">0</span>%)</span></div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs" role="tablist" aria-label="أقسام لوحة التحكم">
+      <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="settings">⚙️ الإعدادات العامة</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="products">📦 المنتجات <span class="tab-count" id="productsTabCount">0</span></button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="categories">🗂️ التصنيفات <span class="tab-count" id="categoriesTabCount">0</span></button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="cert">🔐 الشهادة</button>
+    </div>
+
+    <!-- Settings panel -->
+    <section class="panel" data-panel="settings" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>الإعدادات العامة</h2>
+          <p class="panel-sub">اسم المتجر، العملة، كود الخصم، وبيانات التواصل.</p>
+        </div>
+      </div>
+      <div class="form-grid">
+        <label class="field">
+          <span>اسم المتجر</span>
+          <input type="text" id="setStoreName" maxlength="60" placeholder="مثال: متجر التطبيقات" />
+        </label>
+        <label class="field">
+          <span>الشعار النصي (الوصف المختصر)</span>
+          <input type="text" id="setTagline" maxlength="80" placeholder="مثال: متجرك الرقمي الموثوق" />
+        </label>
+        <label class="field">
+          <span>العملة</span>
+          <input type="text" id="setCurrency" maxlength="10" placeholder="ر.س" />
+        </label>
+        <label class="field">
+          <span>البريد الإلكتروني للتواصل</span>
+          <input type="email" id="setEmail" maxlength="120" placeholder="support@example.com" dir="ltr" />
+        </label>
+        <label class="field">
+          <span>كود الخصم</span>
+          <input type="text" id="setCouponCode" maxlength="24" placeholder="SMART10" dir="ltr" />
+          <small>سيظهر تلقائياً في الشريط العلوي وقسم العروض والأسئلة الشائعة.</small>
+        </label>
+        <label class="field">
+          <span>نسبة الخصم %</span>
+          <input type="number" id="setCouponRate" min="0" max="100" step="1" placeholder="10" />
+          <small>تُستخدم عند تطبيق كود الخصم في السلة.</small>
+        </label>
+        <label class="field">
+          <span>رقم واتساب (اختياري)</span>
+          <input type="tel" id="setWhatsapp" maxlength="20" placeholder="مثال: 9665xxxxxxxx" dir="ltr" />
+          <small>بصيغة دولية بدون + أو مسافات. عند تعبئته يعمل زر «محادثة مباشرة» وأيقونة واتساب في الفوتر.</small>
+        </label>
+      </div>
+    </section>
+
+    <!-- Products panel -->
+    <section class="panel" data-panel="products" role="tabpanel" hidden>
+      <div class="panel-head">
+        <div>
+          <h2>المنتجات</h2>
+          <p class="panel-sub">أضف وعدّل واحذف المنتجات، مع تحكم كامل في الأسعار والشارات والصور الرمزية وإظهارها أو إخفائها.</p>
+        </div>
+        <div class="panel-tools">
+          <input type="search" id="productSearch" class="search-input" placeholder="ابحث بالاسم أو المعرّف..." aria-label="بحث في المنتجات" />
+          <select id="productVisibilityFilter" class="search-input vis-select" aria-label="تصفية المنتجات حسب الظهور">
+            <option value="all">كل المنتجات</option>
+            <option value="visible">الظاهرة فقط</option>
+            <option value="hidden">المخفية فقط</option>
+          </select>
+          <button type="button" class="btn btn-primary" id="addProductBtn">+ إضافة منتج</button>
+        </div>
+      </div>
+      <div class="vis-bar" id="productsVisBar"><span id="productsVisSummary"></span></div>
+
+      <div class="table-wrap">
+        <table class="products-table">
+          <thead>
+            <tr>
+              <th>المنتج</th>
+              <th>التصنيف</th>
+              <th>السعر</th>
+              <th>قبل الخصم</th>
+              <th>الشارة</th>
+              <th>الظهور</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="productsTbody"></tbody>
+        </table>
+        <p class="empty-msg" id="productsEmpty" hidden>لا توجد منتجات مطابقة.</p>
+      </div>
+    </section>
+
+    <!-- Categories panel -->
+    <section class="panel" data-panel="categories" role="tabpanel" hidden>
+      <div class="panel-head">
+        <div>
+          <h2>التصنيفات</h2>
+          <p class="panel-sub">عدّل أسماء التصنيفات وأيقوناتها وأوصافها وألوانها، أو أضف تصنيفاً جديداً، وتحكّم في ظهورها للزوار.</p>
+        </div>
+        <div class="panel-tools">
+          <button type="button" class="btn btn-primary" id="addCategoryBtn">+ إضافة تصنيف</button>
+        </div>
+      </div>
+      <div class="vis-bar" id="categoriesVisBar"><span id="categoriesVisSummary"></span></div>
+      <div class="categories-list" id="categoriesList"></div>
+    </section>
+
+    <!-- Certificate panel -->
+    <section class="panel" data-panel="cert" role="tabpanel" hidden>
+      <div class="panel-head">
+        <div>
+          <h2>شهادة التوقيع</h2>
+          <p class="panel-sub">أضف شهادة Apple Developer مرة واحدة هنا؛ يستخدمها المتجر تلقائياً لتوقيع أي ملف IPA يختاره الزوار. لا يرى الزوار أي بيانات عن شهادتك — فقط أيقونة «تثبيت التطبيق».</p>
+        </div>
+        <div class="panel-tools">
+          <button type="button" class="btn btn-ghost" id="certRefreshBtn" title="إعادة فحص حالة الشهادة من الخادم">↻ تحديث الحالة</button>
+        </div>
+      </div>
+
+      <div class="notice cert-notice" id="certOfflineNotice" hidden>
+        <span><strong>خادم التوقيع غير متصل:</strong> لحفظ الشهادة يجب تشغيل <code>start-store.bat</code> ثم فتح لوحة التحكم من <code>http://127.0.0.1:8787/admin.html</code> — فتح لوحة التحكم مباشرة كملف لا يصل إلى الخادم.</span>
+      </div>
+      <div class="notice cert-notice" id="certRemoteNotice" hidden>
+        <span><strong>إدارة الشهادة محلية فقط:</strong> أنت تفتح لوحة التحكم عبر عنوان الشبكة. لحفظ الشهادة أو حذفها افتح <code>http://127.0.0.1:8787/admin.html</code> من نفس الجهاز الذي يشغّل الخادم.</span>
+      </div>
+      <div class="notice cert-notice" id="certZsignNotice" hidden>
+        <span><strong>أداة zsign غير متوفرة على الخادم:</strong> تعذّر تشغيل <code>zsign.exe</code> من مجلد <code>signer</code>، لذا يتعذّر رفع ملفات الشهادة حالياً. تأكد من وجود <code>signer/zsign.exe</code> وأعد تشغيل الخادم.</span>
+      </div>
+
+      <div class="cert-grid">
+        <!-- Status -->
+        <div class="cert-card" id="certStatusCard" aria-live="polite">
+          <div class="cert-card-head">
+            <span class="cert-shield" aria-hidden="true">🔐</span>
+            <div class="cert-card-title">
+              <h3>حالة الشهادة الحالية</h3>
+              <span class="cert-badge" id="certStatusBadge">جارٍ الفحص...</span>
+            </div>
+          </div>
+          <p class="cert-status-desc" id="certStatusDesc">جارٍ التحقق من خادم التوقيع...</p>
+
+          <dl class="cert-details" id="certDetails" hidden>
+            <div><dt>اسم ملف التعريف</dt><dd id="certProfileName">—</dd></div>
+            <div><dt>معرّف الفريق (Team ID)</dt><dd id="certTeamId" class="ltr" dir="ltr">—</dd></div>
+            <div><dt>انتهاء صلاحية ملف التعريف</dt><dd id="certExpiresAt">—</dd></div>
+            <div><dt>ملف الشهادة (P12)</dt><dd id="certP12Info">—</dd></div>
+            <div><dt>ملف التعريف (.mobileprovision)</dt><dd id="certProvInfo">—</dd></div>
+            <div><dt>آخر تحديث</dt><dd id="certUpdatedAt">—</dd></div>
+          </dl>
+
+          <button type="button" class="btn btn-danger-soft cert-delete-btn" id="certDeleteBtn" hidden>🗑️ حذف الشهادة المحفوظة</button>
+        </div>
+
+        <!-- Save / replace -->
+        <form class="cert-form" id="certForm" novalidate>
+          <h3>إضافة أو استبدال الشهادة</h3>
+          <p class="cert-form-sub">تُحفظ الملفات وكلمة المرور في خادمك المحلي داخل مجلد <code>signer/cert</code> فقط — لا تُكتب في <code>store-data.js</code> ولا في مسودة المتصفح ولا يصل إليها الزوار.</p>
+
+          <div class="cert-file-grid">
+            <div class="cert-file-box" id="certP12Box">
+              <span class="cert-file-icon" aria-hidden="true">📜</span>
+              <div class="cert-file-info">
+                <strong>شهادة P12</strong>
+                <small id="certP12Name">لم يُختر ملف (.p12)</small>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="certP12Btn">اختيار ملف</button>
+              <input type="file" id="certP12Input" accept=".p12,application/x-pkcs12" hidden />
+            </div>
+            <div class="cert-file-box" id="certProvBox">
+              <span class="cert-file-icon" aria-hidden="true">📄</span>
+              <div class="cert-file-info">
+                <strong>ملف التعريف</strong>
+                <small id="certProvName">لم يُختر ملف (.mobileprovision)</small>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="certProvBtn">اختيار ملف</button>
+              <input type="file" id="certProvInput" accept=".mobileprovision" hidden />
+            </div>
+          </div>
+
+          <label class="field cert-pass-field">
+            <span>كلمة مرور شهادة P12</span>
+            <div class="input-wrap">
+              <input type="password" id="certPassword" autocomplete="new-password" placeholder="كلمة المرور التي أدخلتها عند تصدير الشهادة" dir="ltr" maxlength="200" />
+              <button type="button" class="toggle-pass" id="certPassToggle" aria-label="إظهار كلمة المرور" aria-pressed="false" title="إظهار / إخفاء كلمة المرور">👁️</button>
+            </div>
+            <small>تُحفظ كلمة المرور مع الشهادة في خادمك المحلي فقط ليستخدمها المتجر تلقائياً عند توقيع التطبيقات. تُمسح من الحقل بعد الحفظ.</small>
+          </label>
+
+          <p class="form-error" id="certError" role="alert" hidden></p>
+
+          <div class="cert-form-foot">
+            <button type="submit" class="btn btn-primary" id="certSaveBtn" disabled>حفظ الشهادة</button>
+            <span class="cert-save-hint" id="certSaveHint">اختر ملفي الشهادة وأدخل كلمة المرور أولاً.</span>
+          </div>
+        </form>
+      </div>
+
+      <details class="help-box cert-help">
+        <summary>كيف أحصل على ملفي P12 و .mobileprovision؟ (خطوات مختصرة)</summary>
+        <ol>
+          <li>ادخل إلى <code>developer.apple.com/account</code> ← <strong>Certificates, Identifiers &amp; Profiles</strong> بحساب Apple Developer (المدفوع).</li>
+          <li>من <strong>Identifiers</strong> أنشئ App ID صريحاً (Explicit) يطابق معرّف حزمة تطبيقك، مثل <code>com.example.app</code>.</li>
+          <li>من <strong>Devices</strong> أضف أجهزة الآيفون التي ستثبّت عليها (UDID) إذا كنت تستخدم ملف تعريف Ad Hoc أو Development.</li>
+          <li>من <strong>Profiles</strong> أنشئ ملف تعريف (Ad Hoc أو Development) مرتبطاً بالـ App ID والشهادة والأجهزة، ثم نزّله بامتداد <code>.mobileprovision</code>.</li>
+          <li>من <strong>Certificates</strong> أنشئ شهادة <strong>iOS Development</strong> أو <strong>Apple Distribution</strong>، أضفها إلى Keychain على الماك، ثم صدّرها بصيغة <code>.p12</code> مع كلمة مرور (يُفضّل تضمين الشهادة الكاملة والسلسلة).</li>
+          <li>ارفع هنا ملف <code>.p12</code> وملف <code>.mobileprovision</code> وأدخل كلمة مرور P12 ثم اضغط <strong>«حفظ الشهادة»</strong>. بعد ذلك يظهر للزوار زر التثبيت ويعمل تلقائياً.</li>
+        </ol>
+        <p class="cert-help-note">ملاحظات مهمة: التثبيت المباشر OTA يتطلب أن يكون الجهاز مضافاً في ملف التعريف وأن يكون ملف التعريف وشهادة التوقيع غير منتهيين. تُحفظ الشهادة داخل <code>signer/cert</code> على هذا الجهاز (يمكن تغيير المسار عبر <code>SIGNER_CERT_DIR</code>)، ويُفضّل عدم رفع مجلد المتجر كاملاً إلى استضافة عامة بعد حفظ الشهادة. لتبديل الشهادة ببساطة ارفع الملفات الجديدة ثم احفظ.</p>
+      </details>
+    </section>
+  </main>
+
+  <!-- Product editor modal -->
+  <div class="editor-modal" id="productEditor" hidden>
+    <div class="editor-backdrop" data-editor-close></div>
+    <div class="editor-card" role="dialog" aria-modal="true" aria-labelledby="editorTitle" tabindex="-1">
+      <div class="editor-head">
+        <h3 id="editorTitle">إضافة منتج جديد</h3>
+        <button type="button" class="editor-close" id="editorClose" aria-label="إغلاق">✕</button>
+      </div>
+
+      <form id="productForm" class="editor-form" novalidate>
+        <input type="hidden" id="editOriginalId" value="" />
+
+        <div class="editor-grid">
+          <label class="field span-2">
+            <span>اسم المنتج *</span>
+            <input type="text" id="fName" maxlength="80" required placeholder="مثال: شدات ببجي 660 UC" />
+          </label>
+
+          <label class="field">
+            <span>المعرّف الفريد (بالإنجليزية) *</span>
+            <input type="text" id="fId" maxlength="40" dir="ltr" placeholder="pubg-660" />
+            <small>حروف إنجليزية صغيرة وأرقام وشرطات فقط، ولا يتكرر.</small>
+          </label>
+
+          <label class="field">
+            <span>التصنيف *</span>
+            <select id="fCategory" required></select>
+          </label>
+
+          <label class="field">
+            <span>السعر *</span>
+            <input type="number" id="fPrice" min="0" step="0.01" required placeholder="39" />
+          </label>
+
+          <label class="field">
+            <span>السعر قبل الخصم (اختياري)</span>
+            <input type="number" id="fOldPrice" min="0" step="0.01" placeholder="45" />
+          </label>
+
+          <label class="field">
+            <span>التقييم (من 5)</span>
+            <input type="number" id="fRating" min="0" max="5" step="0.1" placeholder="4.8" />
+          </label>
+
+          <label class="field">
+            <span>عدد المبيعات (نص حر)</span>
+            <input type="text" id="fSold" maxlength="12" dir="ltr" placeholder="2.1K" />
+          </label>
+
+          <div class="field">
+            <span>الأيقونة (إيموجي)</span>
+            <div class="emoji-field">
+              <input type="text" id="fIcon" maxlength="4" placeholder="👻" />
+              <div class="emoji-picks" id="emojiPicks" aria-label="اختيار سريع للأيقونة"></div>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>نص الشارة</span>
+            <input type="text" id="fBadge" maxlength="24" placeholder="مثال: الأكثر مبيعاً" />
+            <small>اتركه فارغاً لعرض شارة الخصم تلقائياً إن وجد.</small>
+          </label>
+
+          <label class="field">
+            <span>نوع الشارة (اللون)</span>
+            <select id="fBadgeType">
+              <option value="hot">الأكثر مبيعاً (أحمر/برتقالي)</option>
+              <option value="sale">خصم (أخضر)</option>
+              <option value="new">جديد (بنفسجي)</option>
+              <option value="top">مميز (ذهبي)</option>
+            </select>
+          </label>
+
+          <div class="field span-2">
+            <span>تدرج لون خلفية المنتج</span>
+            <div class="gradient-field">
+              <label>من <input type="color" id="fGradStart" value="#f59e0b" /></label>
+              <label>إلى <input type="color" id="fGradEnd" value="#dc2626" /></label>
+              <span class="gradient-preview" id="pvGradient"></span>
+            </div>
+          </div>
+
+          <label class="field span-2">
+            <span>الوصف</span>
+            <textarea id="fDesc" rows="3" maxlength="400" placeholder="وصف مختصر وجذاب للمنتج..."></textarea>
+          </label>
+
+          <label class="field span-2">
+            <span>المميزات (ميزة في كل سطر)</span>
+            <textarea id="fFeatures" rows="3" placeholder="تفعيل فوري خلال دقائق&#10;ضمان طوال فترة الاشتراك"></textarea>
+          </label>
+
+          <label class="field span-2">
+            <span>كلمات البحث (مفصولة بفواصل)</span>
+            <input type="text" id="fTags" placeholder="ببجي, شدات, pubg, uc" />
+          </label>
+
+          <div class="field span-2">
+            <span>الظهور في المتجر</span>
+            <label class="vis-check">
+              <input type="checkbox" id="fVisible" checked />
+              <span>إظهار هذا المنتج للزوار (أزل التحديد لإخفائه مؤقتاً دون حذفه)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Live preview -->
+        <div class="live-preview-wrap">
+          <span class="live-preview-label">معاينة مباشرة</span>
+          <article class="pv-card" aria-hidden="true">
+            <div class="pv-media" id="pvMedia">
+              <span class="pv-badge" id="pvBadge">الأكثر مبيعاً</span>
+              <span class="pv-emoji" id="pvEmoji">👻</span>
+            </div>
+            <div class="pv-body">
+              <span class="pv-cat" id="pvCat">التصنيف</span>
+              <strong class="pv-name" id="pvName">اسم المنتج</strong>
+              <div class="pv-rating"><span class="pv-stars" id="pvStars">★★★★★</span> <b id="pvRating">4.8</b></div>
+              <div class="pv-foot">
+                <span class="pv-price"><strong id="pvPrice">39</strong> <small id="pvCurrency">ر.س</small> <del id="pvOld">45</del></span>
+                <span class="pv-add">أضف</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="form-error" id="formError" hidden></p>
+
+        <div class="editor-foot">
+          <button type="button" class="btn btn-ghost" id="editorCancel">إلغاء</button>
+          <button type="submit" class="btn btn-primary" id="editorSave">حفظ المنتج</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="admin-toast-wrap" id="adminToast" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="store-data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

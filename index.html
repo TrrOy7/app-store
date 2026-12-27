@@ -1,0 +1,614 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="متجر رقمي عصري: تطبيقات، اشتراكات، شدات ألعاب، مفاتيح برامج وبطاقات رقمية بأسعار منافسة وتسليم فوري." />
+  <meta name="theme-color" content="#2e1065" />
+  <title>متجر التطبيقات | متجرك الرقمي الموثوق</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%236d28d9'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 22h28l-3 22H21l-3-22zM24 22v-4a8 8 0 0 1 16 0v4M26 33h12' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/fonts/cairo-fonts.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">تخطي إلى المحتوى</a>
+
+  <!-- SVG Sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.33-8.36C.5 9.1 1.3 5.9 3.76 3.94A5.5 5.5 0 0 1 12 5.2a5.5 5.5 0 0 1 8.24-1.26c2.46 1.96 3.26 5.16 1.09 8.7C19 16.65 12 21 12 21z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="4" height="6" rx="2"/><rect x="18" y="14" width="4" height="6" rx="2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  </svg>
+
+  <!-- Top bar -->
+  <div class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <p>
+        <svg class="icon"><use href="#i-bolt"></use></svg>
+        تسليم فوري لجميع الطلبات • خصم <span data-store-coupon-rate>10</span>% بكود
+        <button class="code-chip" type="button" data-copy="SMART10">SMART10</button>
+      </p>
+      <a href="#offers" class="topbar-link">تفاصيل العرض</a>
+      <button class="topbar-close" id="topbarClose" type="button" aria-label="إغلاق الشريط">
+        <svg class="icon"><use href="#i-x"></use></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="متجر التطبيقات - الرئيسية">
+        <span class="brand-mark">
+          <svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 10h20l-2 14H8L6 10z"/><path d="M11 10V7a5 5 0 0 1 10 0v3"/><path d="M13 16h6"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>متجر التطبيقات</strong>
+          <small>متجرك الرقمي الموثوق</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="#home" class="active">الرئيسية</a>
+        <a href="#categories">التصنيفات</a>
+        <a href="#products">المنتجات</a>
+        <a href="#offers">العروض</a>
+        <a href="#signer">تثبيت التطبيقات</a>
+        <a href="#reviews">آراء العملاء</a>
+      </nav>
+
+      <div class="header-actions">
+        <label class="header-search" for="headerSearch">
+          <svg class="icon"><use href="#i-search"></use></svg>
+          <input type="search" id="headerSearch" placeholder="ابحث عن منتج..." autocomplete="off" />
+        </label>
+        <button class="icon-btn theme-btn" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي" title="الوضع الليلي">
+          <svg class="icon icon-moon"><use href="#i-moon"></use></svg>
+          <svg class="icon icon-sun"><use href="#i-sun"></use></svg>
+        </button>
+        <button class="icon-btn" id="wishBtn" type="button" aria-label="المفضلة" title="المفضلة">
+          <svg class="icon"><use href="#i-heart"></use></svg>
+          <span class="icon-badge" id="wishCount">0</span>
+        </button>
+        <button class="icon-btn" id="cartBtn" type="button" aria-label="سلة التسوق" title="سلة التسوق">
+          <svg class="icon"><use href="#i-cart"></use></svg>
+          <span class="icon-badge" id="cartCount">0</span>
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="menuBtn" type="button" aria-label="القائمة" title="القائمة">
+          <svg class="icon"><use href="#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Mobile menu -->
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true" aria-label="قائمة الجوال">
+    <div class="drawer-head">
+      <span class="drawer-title">القائمة</span>
+      <button class="drawer-close" id="mobileClose" type="button" aria-label="إغلاق القائمة">
+        <svg class="icon"><use href="#i-x"></use></svg>
+      </button>
+    </div>
+    <nav class="mobile-nav" aria-label="تنقل الجوال">
+      <a href="#home">الرئيسية</a>
+      <a href="#categories">التصنيفات</a>
+      <a href="#products">المنتجات</a>
+      <a href="#offers">العروض</a>
+      <a href="#signer">تثبيت التطبيقات</a>
+      <a href="#reviews">آراء العملاء</a>
+      <a href="#faq">الأسئلة الشائعة</a>
+    </nav>
+    <div class="mobile-drawer-foot">
+      <p>هل تحتاج مساعدة؟</p>
+      <a href="#faq" class="btn btn-ghost btn-block">مركز المساعدة</a>
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="hero-glow glow-1"></div>
+      <div class="hero-glow glow-2"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="hero-badge"><span class="pulse-dot"></span> متجر رقمي موثوق • أكثر من 12,000 عميل سعيد</span>
+          <h1>كل ما تحتاجه رقمياً،<br /><span class="grad">بسرعة البرق.</span></h1>
+          <p class="hero-desc">
+            تطبيقات، اشتراكات، شدات ألعاب، مفاتيح برامج وبطاقات رقمية أصلية — بأسعار منافسة وتسليم فوري على مدار الساعة.
+          </p>
+
+          <form class="hero-search" id="heroSearchForm" role="search">
+            <svg class="icon"><use href="#i-search"></use></svg>
+            <input type="search" id="heroSearch" placeholder="ابحث عن شدات ببجي، سناب بلس، مفتاح Windows..." autocomplete="off" aria-label="ابحث عن منتج" />
+            <button type="submit" class="btn btn-primary">ابحث</button>
+          </form>
+
+          <div class="hero-tags">
+            <span>الأكثر بحثاً:</span>
+            <button type="button" class="tag" data-search="ببجي">ببجي</button>
+            <button type="button" class="tag" data-search="سناب">سناب بلس</button>
+            <button type="button" class="tag" data-search="آيفون">آيفون</button>
+            <button type="button" class="tag" data-search="ويندوز">ويندوز</button>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#products" class="btn btn-primary btn-lg">تسوّق الآن <svg class="icon"><use href="#i-arrow-left"></use></svg></a>
+            <a href="#offers" class="btn btn-glass btn-lg">عروض اليوم</a>
+          </div>
+
+          <div class="hero-proof">
+            <div class="avatar-stack" aria-hidden="true">
+              <span class="avatar av-1">أح</span><span class="avatar av-2">سم</span><span class="avatar av-3">في</span><span class="avatar av-4">+12K</span>
+            </div>
+            <div>
+              <div class="proof-stars">★★★★★ <strong>4.9/5</strong></div>
+              <span>من أكثر من 3,200 تقييم موثّق</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <span class="orb orb-a"></span>
+          <span class="orb orb-b"></span>
+          <div class="float-chip chip-1"><span>⚡</span> تسليم خلال دقائق</div>
+          <div class="float-chip chip-2"><span>🔐</span> دفع آمن 100%</div>
+          <div class="hero-card">
+            <div class="hero-card-head">
+              <div>
+                <span class="tiny-label">الأكثر مبيعاً</span>
+                <strong>هذا الأسبوع</strong>
+              </div>
+              <span class="live-dot">مباشر</span>
+            </div>
+            <div class="hero-card-list">
+              <div class="hc-row">
+                <span class="hc-icon" style="background:linear-gradient(135deg,#facc15,#f59e0b)">👻</span>
+                <div class="hc-info"><strong>سناب بلس</strong><small>اشتراك شهري • فوري</small></div>
+                <span class="hc-price">29 <small>ر.س</small></span>
+              </div>
+              <div class="hc-row">
+                <span class="hc-icon" style="background:linear-gradient(135deg,#fb923c,#dc2626)">🎯</span>
+                <div class="hc-info"><strong>شدات ببجي 660 UC</strong><small>شحن مباشر • فوري</small></div>
+                <span class="hc-price">39 <small>ر.س</small></span>
+              </div>
+              <div class="hc-row">
+                <span class="hc-icon" style="background:linear-gradient(135deg,#4f46e5,#7c3aed)">📱</span>
+                <div class="hc-info"><strong>اشتراك تطبيقات آيفون</strong><small>مكتبة ضخمة • ضمان</small></div>
+                <span class="hc-price">25 <small>ر.س</small></span>
+              </div>
+            </div>
+            <div class="hero-card-foot">
+              <div class="avatar-stack sm"><span class="avatar av-1">م</span><span class="avatar av-2">ن</span><span class="avatar av-3">ر</span></div>
+              <span>+2,400 طلب هذا الشهر</span>
+              <span class="spark">↗</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust strip -->
+    <section class="trust-strip" aria-label="مزايا المتجر">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <span class="trust-icon"><svg class="icon"><use href="#i-bolt"></use></svg></span>
+          <div><strong>تسليم فوري</strong><span>تصلك المنتجات خلال دقائق</span></div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon"><svg class="icon"><use href="#i-shield"></use></svg></span>
+          <div><strong>دفع آمن 100%</strong><span>مدى، فيزا، Apple Pay وأكثر</span></div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon"><svg class="icon"><use href="#i-headset"></use></svg></span>
+          <div><strong>دعم 24/7</strong><span>فريق جاهز لمساعدتك دائماً</span></div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon"><svg class="icon"><use href="#i-refresh"></use></svg></span>
+          <div><strong>ضمان واستبدال</strong><span>في حال وجود أي مشكلة</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-head row" data-reveal>
+          <div>
+            <span class="eyebrow">تصفّح حسب القسم</span>
+            <h2 class="section-title">ماذا تبحث عنه اليوم؟</h2>
+          </div>
+          <a href="#products" class="text-link" id="showAllLink">عرض جميع المنتجات <svg class="icon"><use href="#i-arrow-left"></use></svg></a>
+        </div>
+        <div class="categories-grid" id="categoriesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section class="section section-alt" id="products">
+      <div class="container">
+        <div class="section-head row" data-reveal>
+          <div>
+            <span class="eyebrow">اختيارات المتجر</span>
+            <h2 class="section-title">المنتجات الأكثر طلباً</h2>
+            <p class="section-sub">منتجات أصلية 100% مختارة بعناية، مع تفعيل وتسليم فوري.</p>
+          </div>
+          <label class="sort-box" for="sortSelect">
+            <span>ترتيب حسب</span>
+            <select id="sortSelect">
+              <option value="popular">الأكثر رواجاً</option>
+              <option value="rating">الأعلى تقييماً</option>
+              <option value="price-asc">الأقل سعراً</option>
+              <option value="price-desc">الأعلى سعراً</option>
+              <option value="discount">أكبر خصم</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="filter-bar" data-reveal>
+          <div class="filter-chips" id="filterChips" role="tablist" aria-label="تصفية المنتجات حسب التصنيف"></div>
+          <span class="results-count"><strong id="resultsCount">0</strong> منتج</span>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+
+        <div class="empty-state" id="emptyProducts" hidden>
+          <div class="empty-icon">🔎</div>
+          <h3>لا توجد منتجات مطابقة</h3>
+          <p>جرّب كلمة بحث مختلفة أو اختر تصنيفاً آخر.</p>
+          <button type="button" class="btn btn-primary" id="resetFiltersBtn">عرض جميع المنتجات</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Offer banner -->
+    <section class="section" id="offers">
+      <div class="container">
+        <div class="offer-banner" data-reveal>
+          <div class="offer-glow"></div>
+          <div class="offer-copy">
+            <span class="offer-eyebrow"><svg class="icon"><use href="#i-bolt"></use></svg> عرض محدود</span>
+            <h2>خصم <span data-store-coupon-rate>10</span>% على أول طلب لك</h2>
+            <p>استخدم كود <button type="button" class="code-chip light" data-copy="SMART10">SMART10</button> عند إتمام الشراء واحصل على خصم فوري على جميع المنتجات.</p>
+            <div class="offer-actions">
+              <a href="#products" class="btn btn-light">تسوّق الآن <svg class="icon"><use href="#i-arrow-left"></use></svg></a>
+              <button type="button" class="btn btn-outline-light" data-copy="SMART10"><svg class="icon"><use href="#i-copy"></use></svg> نسخ الكود</button>
+            </div>
+          </div>
+          <div class="offer-timer">
+            <span>ينتهي العرض خلال</span>
+            <div class="countdown" id="countdown" aria-live="off">
+              <div class="cd-box"><strong id="cdH">00</strong><small>ساعة</small></div>
+              <span class="cd-sep">:</span>
+              <div class="cd-box"><strong id="cdM">00</strong><small>دقيقة</small></div>
+              <span class="cd-sep">:</span>
+              <div class="cd-box"><strong id="cdS">00</strong><small>ثانية</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- App Install -->
+    <section class="section signer-section" id="signer">
+      <div class="container">
+        <div class="install-wrap" data-reveal>
+          <span class="eyebrow light">تثبيت مباشر</span>
+          <h2 class="section-title">ثبّت تطبيق <span class="ltr">IPA</span> على آيفونك</h2>
+          <p class="section-sub">اختر ملف التطبيق فقط — يتولّى المتجر توقيعه تلقائياً بشهادة التوقيع المعتمدة، ثم يعرض لك زر التثبيت المباشر.</p>
+
+          <form id="signForm" class="install-form" novalidate>
+            <button type="button" class="install-trigger" id="installPickBtn" aria-describedby="installHint" disabled>
+              <span class="install-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3.5v11" />
+                  <path d="m7.5 10.5 4.5 4.5 4.5-4.5" />
+                  <path d="M4.5 17.5v1.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1.5" />
+                </svg>
+              </span>
+              <span class="install-trigger-label" id="installLabel">تثبيت التطبيق</span>
+              <span class="install-trigger-hint" id="installHint">اضغط لاختيار ملف .ipa</span>
+            </button>
+            <input type="file" id="ipaFile" accept=".ipa,application/octet-stream" hidden />
+            <div class="install-file" id="installFile" hidden>
+              <span class="install-file-icon" aria-hidden="true">📦</span>
+              <span class="install-file-info">
+                <strong id="ipaName">—</strong>
+                <small id="ipaSize"></small>
+              </span>
+              <button type="button" class="install-file-clear" id="installFileClear" aria-label="إزالة الملف المحدد" title="إزالة الملف">✕</button>
+            </div>
+          </form>
+
+          <div class="signer-note install-note" id="signerModeNote" role="status">
+            <svg class="icon"><use href="#i-shield"></use></svg>
+            <span><strong>وضع تجريبي:</strong> لا يوجد خادم توقيع متصل، لذا لن يُوقَّع أي ملف ولن يعمل التثبيت. شغّل <code class="ltr">start-store.bat</code> وافتح المتجر من <code class="ltr">http://127.0.0.1:8787</code> للتفعيل.</span>
+          </div>
+
+          <div class="sign-progress install-progress" id="signProgress" aria-live="polite">
+            <div class="progress-top">
+              <span id="statusText">بانتظار ملف التطبيق...</span>
+              <span class="progress-percent" id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <ul class="progress-steps">
+              <li class="step" data-step="1"><span class="step-dot"></span>التحقق من الملف</li>
+              <li class="step" data-step="2"><span class="step-dot"></span>رفع ملف IPA</li>
+              <li class="step" data-step="3"><span class="step-dot"></span>توقيع الحزمة</li>
+              <li class="step" data-step="4"><span class="step-dot"></span>تجهيز التثبيت</li>
+            </ul>
+            <div class="result-card" id="resultCard">
+              <div class="result-icon" id="resultIcon">✅</div>
+              <div class="result-body">
+                <h3 id="resultTitle">التطبيق جاهز للتثبيت</h3>
+                <p id="resultMeta">—</p>
+                <p id="resultNote" class="result-note" hidden></p>
+                <div class="result-actions" id="resultActions" hidden>
+                  <a href="#" id="installLink" class="btn btn-primary btn-sm"><svg class="icon"><use href="#i-download"></use></svg> تثبيت التطبيق</a>
+                  <a href="#" id="downloadLink" class="btn btn-ghost btn-sm" download hidden>تنزيل IPA</a>
+                  <button type="button" class="btn btn-ghost btn-sm" id="copyManifest"><svg class="icon"><use href="#i-copy"></use></svg> <span id="copyManifestLabel">نسخ رابط التثبيت</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="reviews-head" data-reveal>
+          <div>
+            <span class="eyebrow">آراء حقيقية</span>
+            <h2 class="section-title">عملاؤنا يتحدثون عنّا</h2>
+          </div>
+          <div class="rating-summary">
+            <strong>4.9</strong>
+            <div><div class="stars">★★★★★</div><span>من 3,200+ تقييم</span></div>
+          </div>
+        </div>
+        <div class="reviews-grid">
+          <article class="review-card" data-reveal>
+            <div class="review-top">
+              <span class="review-avatar av-1">عح</span>
+              <div><strong>علي حمزي</strong><span>عميل موثّق <svg class="icon verified"><use href="#i-check"></use></svg></span></div>
+              <span class="review-stars">★★★★★</span>
+            </div>
+            <p>“تجربة شراء ممتازة، وصلني الاشتراك خلال دقائق وبسعر أفضل من كل المواقع. تعامل احترافي من أول رسالة.”</p>
+            <span class="review-tag">اشترى: سناب بلس – اشتراك شهري</span>
+          </article>
+          <article class="review-card" data-reveal>
+            <div class="review-top">
+              <span class="review-avatar av-2">خم</span>
+              <div><strong>خزام محمد</strong><span>عميل موثّق <svg class="icon verified"><use href="#i-check"></use></svg></span></div>
+              <span class="review-stars">★★★★★</span>
+            </div>
+            <p>“المتجر مرتب والطلب واضح، والدعم يرد بسرعة. طلبت شدات ببجي ووصلتني مباشرة بدون أي تأخير.”</p>
+            <span class="review-tag">اشترى: شدات ببجي 660 UC</span>
+          </article>
+          <article class="review-card" data-reveal>
+            <div class="review-top">
+              <span class="review-avatar av-3">مط</span>
+              <div><strong>محمد المطيري</strong><span>عميل موثّق <svg class="icon verified"><use href="#i-check"></use></svg></span></div>
+              <span class="review-stars">★★★★★</span>
+            </div>
+            <p>“أسعار منافسة وضمان حقيقي. جربت أكثر من منتج وكلها اشتغلت من أول مرة. أنصح فيهم بقوة.”</p>
+            <span class="review-tag">اشترى: مفتاح Windows 11 Pro</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-intro" data-reveal>
+          <span class="eyebrow">مركز المساعدة</span>
+          <h2 class="section-title">أسئلة شائعة</h2>
+          <p class="section-sub">كل ما تحتاج معرفته قبل الطلب. لم تجد إجابتك؟ فريق الدعم جاهز لمساعدتك على مدار الساعة.</p>
+          <a href="#contact" class="btn btn-ghost">تواصل مع الدعم</a>
+        </div>
+        <div class="faq-list" data-reveal>
+          <details class="faq-item" open>
+            <summary>هل التسليم فوري؟<span class="faq-plus"></span></summary>
+            <div class="faq-answer"><p>نعم، معظم المنتجات الرقمية تُسلَّم خلال دقائق من تأكيد الطلب. بعض المنتجات قد تستغرق حتى 30 دقيقة كحد أقصى.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>ما هي طرق الدفع المتاحة؟<span class="faq-plus"></span></summary>
+            <div class="faq-answer"><p>نوفر مدى، فيزا، ماستركارد، Apple Pay، STC Pay، وبطاقات الهدايا. جميع المعاملات تتم عبر اتصال مشفّر وآمن.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>هل المنتجات أصلية ومضمونة؟<span class="faq-plus"></span></summary>
+            <div class="faq-answer"><p>جميع المنتجات أصلية 100% ومصدرها موزعون معتمدون. في حال وجود أي مشكلة في التفعيل نستبدل المنتج أو نعيد المبلغ.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>كيف أستخدم كود الخصم؟<span class="faq-plus"></span></summary>
+            <div class="faq-answer"><p>أضف منتجاتك إلى السلة، ثم أدخل الكود <strong data-store-coupon-code>SMART10</strong> في خانة كود الخصم داخل السلة واضغط “تطبيق” ليتم خصم <span data-store-coupon-rate>10</span>% فوراً.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>هل يمكنني تثبيت تطبيق IPA خاص بي على آيفوني؟<span class="faq-plus"></span></summary>
+            <div class="faq-answer"><p>نعم، اضغط أيقونة «تثبيت التطبيق» بالأعلى واختر ملف <span class="ltr">IPA</span>. يتولّى المتجر توقيعه تلقائياً بشهادة التوقيع المعتمدة التي يضيفها صاحب المتجر من لوحة التحكم (تبويب «الشهادة») ثم يعرض لك زر التثبيت المباشر. بدون تشغيل الخادم (<span class="ltr">start-store.bat</span>) تعمل الواجهة بوضع تجريبي فقط دون توقيع حقيقي.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#home" aria-label="متجر التطبيقات">
+          <span class="brand-mark">
+            <svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 10h20l-2 14H8L6 10z"/><path d="M11 10V7a5 5 0 0 1 10 0v3"/><path d="M13 16h6"/>
+            </svg>
+          </span>
+          <span class="brand-text"><strong>متجر التطبيقات</strong><small>متجرك الرقمي الموثوق</small></span>
+        </a>
+        <p>وجهتك الأولى للمنتجات الرقمية الأصلية: تطبيقات، اشتراكات، ألعاب، بطاقات ومفاتيح برامج — بأسعار منافسة وتسليم فوري.</p>
+        <div class="social-row" aria-label="حسابات التواصل">
+          <a href="#" data-demo-link="حساب إكس" aria-label="تويتر / إكس" title="X">𝕏</a>
+          <a href="#" data-demo-link="حساب انستغرام" aria-label="انستغرام" title="Instagram">IG</a>
+          <a href="#" data-demo-link="حساب تيك توك" aria-label="تيك توك" title="TikTok">TT</a>
+          <a href="#" id="footerWhatsapp" data-demo-link="حساب واتساب" aria-label="واتساب" title="WhatsApp">WA</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <a href="#home">الرئيسية</a>
+        <a href="#products">جميع المنتجات</a>
+        <a href="#offers">العروض الحالية</a>
+        <a href="#signer">تثبيت التطبيقات (IPA)</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>التصنيفات</h4>
+        <a href="#products" data-footer-cat="iphone">تطبيقات آيفون</a>
+        <a href="#products" data-footer-cat="android">تطبيقات أندرويد</a>
+        <a href="#products" data-footer-cat="games">الألعاب والشدات</a>
+        <a href="#products" data-footer-cat="cards">البطاقات الرقمية</a>
+        <a href="#products" data-footer-cat="accounts">الاشتراكات والحسابات</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>تواصل معنا</h4>
+        <a href="mailto:support@appstore.example" class="footer-contact" data-store-email-link><svg class="icon"><use href="#i-mail"></use></svg> <span data-store-email>support@appstore.example</span></a>
+        <div class="footer-contact"><svg class="icon"><use href="#i-headset"></use></svg> دعم فني 24/7</div>
+        <div class="footer-contact"><svg class="icon"><use href="#i-bolt"></use></svg> متوسط الرد: أقل من 5 دقائق</div>
+        <div class="footer-hours">نعمل طوال أيام الأسبوع<br />من 12 صباحاً حتى 12 مساءً</div>
+      </div>
+    </div>
+
+    <div class="container payment-bar">
+      <span class="payment-label"><svg class="icon"><use href="#i-shield"></use></svg> طرق دفع آمنة ومشفّرة</span>
+      <div class="pay-chips">
+        <span class="pay-chip">مدى</span>
+        <span class="pay-chip">Visa</span>
+        <span class="pay-chip">Mastercard</span>
+        <span class="pay-chip">Apple Pay</span>
+        <span class="pay-chip">STC Pay</span>
+        <span class="pay-chip">PayPal</span>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="footerYear">2026</span> <span data-store-name>متجر التطبيقات</span>. جميع الحقوق محفوظة.</p>
+      <p class="footer-legal"><a href="#" data-demo-link="سياسة الخصوصية">سياسة الخصوصية</a><span>•</span><a href="#" data-demo-link="الشروط والأحكام">الشروط والأحكام</a><span>•</span><a href="#" data-demo-link="سياسة الاستبدال">سياسة الاستبدال</a></p>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-labelledby="cartTitle">
+    <div class="drawer-head">
+      <h2 id="cartTitle">سلة التسوق <span class="drawer-count" id="drawerCount">0</span></h2>
+      <button type="button" class="drawer-close" id="cartClose" aria-label="إغلاق السلة">
+        <svg class="icon"><use href="#i-x"></use></svg>
+      </button>
+    </div>
+
+    <div class="cart-body" id="cartBody">
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-empty" id="cartEmpty">
+        <div class="cart-empty-icon"><svg class="icon"><use href="#i-cart"></use></svg></div>
+        <h3>سلتك فارغة</h3>
+        <p>ابدأ التسوق وأضف منتجاتك المفضلة إلى السلة.</p>
+        <button type="button" class="btn btn-primary" id="startShopping">تصفح المنتجات</button>
+      </div>
+    </div>
+
+    <div class="cart-foot" id="cartFooter">
+      <div class="coupon-row">
+        <input type="text" id="couponInput" placeholder="كود الخصم (مثال: SMART10)" autocomplete="off" aria-label="كود الخصم" />
+        <button type="button" class="btn btn-ghost btn-sm" id="applyCoupon">تطبيق</button>
+      </div>
+      <p class="coupon-msg" id="couponMsg"></p>
+      <div class="summary-row"><span>المجموع الفرعي</span><span id="cartSubtotal">0 ر.س</span></div>
+      <div class="summary-row discount-row" id="discountRow" hidden><span>الخصم (<span data-store-coupon-rate>10</span>%)</span><span id="cartDiscount">-0 ر.س</span></div>
+      <div class="summary-row total-row"><span>الإجمالي</span><strong id="cartTotal">0 ر.س</strong></div>
+      <p class="tax-note">الأسعار شاملة ضريبة القيمة المضافة • التسليم رقمي فوري</p>
+      <button type="button" class="btn btn-primary btn-block" id="checkoutBtn">إتمام الطلب <svg class="icon"><use href="#i-arrow-left"></use></svg></button>
+      <p class="demo-note">واجهة تجريبية — اربط بوابة الدفع لتفعيل الطلبات الحقيقية.</p>
+    </div>
+
+    <div class="cart-success" id="orderSuccess" hidden>
+      <div class="success-icon"><svg class="icon"><use href="#i-check"></use></svg></div>
+      <h3>تم استلام طلبك!</h3>
+      <p>شكراً لثقتك بنا. سيتم تجهيز طلبك وإرسال تفاصيل التسليم في أقرب وقت.</p>
+      <div class="success-meta">
+        <div><span>رقم الطلب</span><strong id="orderId">—</strong></div>
+        <div><span>الإجمالي</span><strong id="orderTotal">—</strong></div>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="continueShopping">متابعة التسوق</button>
+      <p class="demo-note">عملية تجريبية لأغراض العرض فقط.</p>
+    </div>
+  </aside>
+
+  <!-- Product modal -->
+  <div class="modal" id="productModal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+      <button type="button" class="modal-close" id="modalClose" aria-label="إغلاق النافذة">
+        <svg class="icon"><use href="#i-x"></use></svg>
+      </button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Support widget -->
+  <div class="support-widget" id="supportWidget">
+    <div class="support-panel" id="supportPanel" hidden>
+      <div class="support-panel-head">
+        <div>
+          <strong>كيف نساعدك؟</strong>
+          <span>عادةً نرد خلال دقائق</span>
+        </div>
+        <button type="button" class="support-panel-close" id="supportPanelClose" aria-label="إغلاق">
+          <svg class="icon"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+      <a href="#faq" class="support-link" data-support-close="1"><span>❓</span> الأسئلة الشائعة</a>
+      <button type="button" class="support-link" id="supportChatBtn"><span>💬</span> محادثة مباشرة</button>
+      <a href="mailto:support@appstore.example" class="support-link" data-store-email-link><span>✉️</span> راسلنا عبر البريد</a>
+    </div>
+    <button type="button" class="support-fab" id="supportBtn" aria-label="تواصل معنا" aria-expanded="false">
+      <svg class="icon"><use href="#i-chat"></use></svg>
+      <span class="support-label">تواصل معنا</span>
+    </button>
+  </div>
+
+  <button type="button" class="to-top" id="toTop" aria-label="العودة إلى الأعلى" title="العودة إلى الأعلى">
+    <svg class="icon"><use href="#i-chevron"></use></svg>
+  </button>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="store-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
